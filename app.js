@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const cookieParser=require("cookie-parser")
 
 const userRoute = require("./routes/userRoutes");
 const productRoute = require("./routes/productRoute");
@@ -17,6 +18,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use(cookieParser())
 
 app.get("/", (req, res) => {
   res.send("Hello from the backend");

@@ -104,7 +104,12 @@ res.status(200).json({
 })
 
 exports.getAllCarts=catchAsync(async(req,res,next)=>{
-    let docs=await Cart.findOne({user:req.user.id})
+     console.log("REQ.USER:", req.user);
+    console.log("REQ.USER.ID:", req.user?.id);
+    console.log("getAllCarts controller reached");
+console.log("Authenticated user:", req.user);
+
+    let docs=await Cart.findOne({user:req.user.id}).populate("items.product");
     if(!docs){
         return next(new AppError("No Cart for this user ",404))
     }
